@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pieczona szynka z dzika — Leśna kuchnia</title>
+  <meta name="description" content="Pieczona szynka z dzika w rękawie, z warzywami i gruszkami. Ilości przeliczają się według wagi mięsa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <main>
+      <section class="hero" aria-labelledby="tytul">
+        <div class="hero-copy">
+          <p class="kicker">
+            <span>Dziczyzna</span>
+            <span class="slash" aria-hidden="true">/</span>
+            <span>Danie główne</span>
+          </p>
+          <h1 id="tytul">Pieczona szynka<br>z dzika</h1>
+          <p class="lead">Pieczona powoli w rękawie z warzywami i gruszkami. Z soków spod mięsa i pieczonych warzyw powstaje gęsty, lekko słodki sos.</p>
+
+          <div class="meat">
+            <h2 class="meat-label">Mięso</h2>
+            <div class="weight-row">
+              <label for="waga">Waga mięsa</label>
+              <output id="waga-wartosc" for="waga" data-out="weight">3 kg</output>
+            </div>
+            <input id="waga" type="range" min="0.5" max="6" step="0.1" value="3" style="--p: 45.4545%" aria-valuetext="3 kg">
+            <div class="scale">
+              <span>0,5 kg</span>
+              <span>6 kg</span>
+            </div>
+          </div>
+
+          <dl class="stats">
+            <div>
+              <dt>Porcje</dt>
+              <dd data-out="portions">10–12</dd>
+            </div>
+            <div>
+              <dt>Peklowanie</dt>
+              <dd>ok. 3 dni</dd>
+            </div>
+            <div>
+              <dt>Pieczenie</dt>
+              <dd>2–3 godz.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-photo">
+          <img src="dzik.jpg" width="1024" height="682" alt="Dzik w jesiennym lesie">
+        </figure>
+      </section>
+
+      <div class="columns">
+        <section class="shop" aria-labelledby="lista-tytul">
+          <div class="shop-card">
+            <h2 class="panel-title" id="lista-tytul">Lista zakupów</h2>
+            <div class="shop-meta">
+              <p id="postep" aria-live="polite">0 z 23 kupionych</p>
+              <button class="clear-btn" type="button" id="clear">Wyczyść</button>
+            </div>
+            <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+            <h3>Warzywa i owoce</h3>
+            <label class="item">
+              <input type="checkbox" value="szynka">
+<span class="name">Szynka z dzika bez kości</span>
+              <span class="qty" data-out="weight">3 kg</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="cebula">
+<span class="name">Cebula</span>
+              <span class="qty" data-out="onion">3 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="marchew">
+<span class="name">Marchew</span>
+              <span class="qty" data-out="carrot">4 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="seler">
+<span class="name">Seler korzeniowy</span>
+              <span class="qty" data-out="celeriac">1 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="czosnek">
+<span class="name">Czosnek (ząbki)</span>
+              <span class="qty" data-out="garlic">18–22 szt.</span>
+            </label>
+
+            <h3>Solanka</h3>
+            <label class="item">
+              <input type="checkbox" value="gruszki">
+<span class="name">Gruszki lub jabłka</span>
+              <span class="qty" data-out="pear">3 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="woda">
+<span class="name">Woda na solankę</span>
+              <span class="qty" data-out="brine">4 l</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="peklosol">
+<span class="name">Peklosól do nastrzyku</span>
+              <span class="qty">wg etykiety</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="liscie">
+<span class="name">Liście laurowe</span>
+              <span class="qty" data-out="bay">8–10 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="ziele">
+<span class="name">Ziele angielskie</span>
+              <span class="qty" data-out="allspice">15–20 szt.</span>
+            </label>
+
+            <h3>Przyprawy i płyny</h3>
+            <label class="item">
+              <input type="checkbox" value="pieprz">
+<span class="name">Pieprz czarny</span>
+              <span class="qty" data-out="peppercorn">20–25 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="olej">
+<span class="name">Olej rzepakowy</span>
+              <span class="qty" data-out="oil">4 łyżki</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="majeranek">
+<span class="name">Majeranek</span>
+              <span class="qty" data-out="marjoram">3 łyżeczki</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="pieprz-mielony">
+<span class="name">Pieprz czarny mielony</span>
+              <span class="qty" data-out="groundPepper">2 łyżeczki</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="jalowiec">
+<span class="name">Jałowiec</span>
+              <span class="qty" data-out="juniper">10–12 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="tymianek">
+<span class="name">Tymianek (opcjonalnie)</span>
+              <span class="qty" data-out="thyme">1 łyżeczka</span>
+            </label>
+
+            <h3>Wyposażenie</h3>
+            <label class="item">
+              <input type="checkbox" value="bulion">
+<span class="name">Woda lub niesolony bulion</span>
+              <span class="qty" data-out="broth">200 ml</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="rekawy">
+<span class="name">Rękawy do pieczenia</span>
+              <span class="qty" data-out="sleeves">2 szt.</span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="strzykawka">
+<span class="name">Strzykawka z igłą do nastrzyku</span>
+              <span class="qty"></span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="pojemnik">
+<span class="name">Duży pojemnik do peklowania</span>
+              <span class="qty"></span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="termometr">
+<span class="name">Termometr do mięsa</span>
+              <span class="qty"></span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="blender">
+<span class="name">Blender</span>
+              <span class="qty"></span>
+            </label>
+            <label class="item">
+              <input type="checkbox" value="blacha">
+<span class="name">Głęboka blacha lub brytfanna</span>
+              <span class="qty"></span>
+            </label>
+          </div>
+        </section>
+
+        <section class="prep" aria-labelledby="prep-tytul">
+          <h2 class="panel-title" id="prep-tytul">Przygotowanie</h2>
+          <ol class="steps">
+            <li>
+              <h3><span class="num" aria-hidden="true">1</span> Przygotuj solankę</h3>
+              <div class="step-body">
+                <p>Do <strong data-out="brine">4 l</strong> wody dodaj przyprawy z sekcji „Solanka” i obrany, lekko rozgnieciony czosnek (<strong data-out="garlicBrine">6–8 szt.</strong>). Zagotuj i trzymaj na małym ogniu przez 1–2 minuty.</p>
+                <p>Całkowicie wystudź wywar. Rozpuść w nim peklosól według instrukcji producenta do peklowania mokrego z nastrzykiem. Sprawdź proporcje dla <strong data-out="weight">3 kg</strong> mięsa i objętości solanki. Schłodź w lodówce do 2–4°C. Nigdy nie zalewaj mięsa ciepłą solanką.</p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">2</span> Nastrzyknij i zapekluj szynkę</h3>
+              <div class="step-body">
+                <p>Usuń nadmiar błon i twarde ścięgna. <span data-out="pieceSentence">Podziel mięso na <strong>2</strong> kawałki po około <strong>1,5 kg</strong>.</span> Odlej część zimnej solanki i przecedź przez drobne sitko. Wstrzyknij równomiernie w wielu miejscach, zwłaszcza w najgrubszych partiach. Ilość nastrzyku dobierz według instrukcji peklosoli.</p>
+                <p>W dużym pojemniku całkowicie zanurz mięso w pozostałej solance z przyprawami. Przykryj i wstaw do lodówki na około 3 dni w 2–4°C, jeśli producent peklosoli przewiduje taki czas. Obracaj raz dziennie.</p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">3</span> Osusz mięso dzień przed pieczeniem</h3>
+              <div class="step-body">
+                <p>Wylej solankę i wyrzuć przyprawy. Osusz mięso ręcznikiem papierowym. Zostaw odkryte na noc na czystej tacy na dolnej półce lodówki, z dala od innych produktów.</p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">4</span> Natrzyj szynkę przyprawami</h3>
+              <div class="step-body">
+                <p>Rozgnieć w moździerzu jałowiec (<strong data-out="juniper">10–12 szt.</strong>). Dodaj czosnek przeciśnięty przez praskę (<strong data-out="garlicRub">6 szt.</strong>), olej (<strong data-out="oil">4 łyżki</strong>), majeranek (<strong data-out="marjoram">3 łyżeczki</strong>), mielony pieprz (<strong data-out="groundPepper">2 łyżeczki</strong>) i opcjonalnie tymianek (<strong data-out="thyme">1 łyżeczka</strong>). Natrzyj mięso równomiernie ze wszystkich stron. <strong>Nie dodawaj soli.</strong></p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">5</span> Pokrój warzywa i gruszki</h3>
+              <div class="step-body">
+                <p>Obierz warzywa i owoce. Pokrój cebule w ćwiartki, marchew w duże kawałki, a seler w grubą kostkę. Lekko rozgnieć czosnek (<strong data-out="garlicVeg">6–8 szt.</strong>). Usuń gniazda nasienne z gruszek i pokrój owoce w ćwiartki. Z jabłkami sos będzie bardziej kwaśny i mniej słodki.</p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">6</span> Przygotuj mięso do pieczenia</h3>
+              <div class="step-body">
+                <p><span data-out="sleeveLead">Liczba rękawów: <strong>2</strong>.</span> Rozłóż równomiernie cebulę, marchew, seler, czosnek i gruszki. <span data-out="placeMeat">Na warzywach połóż po jednym kawałku szynki.</span> Dolej wodę lub niesolony bulion (<strong data-out="perSleeve">100 ml na rękaw</strong>).</p>
+                <p>Użyj rękawów do pieczenia odpornych na wysoką temperaturę. Zwykłe worki próżniowe się nie nadają. Zamknij rękawy według instrukcji i ułóż w brytfannie lub na głębokiej blasze. Zostaw miejsce na ich rozszerzenie.</p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">7</span> Piecz z termoobiegiem</h3>
+              <div class="step-body">
+                <p>Rozgrzej piekarnik do <strong>160°C</strong>. Wstaw blachę na środkowy poziom. Pieczenie zajmie orientacyjnie <strong>2–3 godziny</strong>. Przy kawałkach po <strong>1,5 kg</strong> po <strong>90 minutach</strong> zacznij mierzyć temperaturę w najgrubszym miejscu każdego kawałka. Mniejsze kawałki sprawdzaj wcześniej. Przy <strong>65–68°C</strong> możesz rozpocząć rumienienie.</p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">8</span> Zrumień i odstaw</h3>
+              <div class="step-body">
+                <p>Ostrożnie rozetnij rękawy od góry, uważając na parę. Jeśli instrukcja rękawów na to pozwala, zwiększ temperaturę do <strong>190–200°C</strong>. Piecz jeszcze około <strong>15–25 minut</strong> i w razie potrzeby polewaj mięso sokami.</p>
+                <aside class="callout">
+                  <p>Sprawdzenie temperatury jest mile widziane: w środku najlepiej dojść do <strong>74–75°C</strong> i zmierzyć każdy kawałek osobno. Jeśli nie chce ci się mierzyć, piecz po prostu dłużej, aż będziesz mieć pewność, że mięso jest upieczone. Po wyjęciu luźno przykryj mięso folią aluminiową i odczekaj <strong>15–20 minut</strong> przed krojeniem.</p>
+                </aside>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">9</span> Zblenduj sos</h3>
+              <div class="step-body">
+                <p>Na czas robienia sosu zostaw szynkę w wyłączonym piekarniku, żeby nie wystygła. Przelej do garnka cały płyn z rękawów. Dodaj warzywa i gruszki, usuń twarde przyprawy i zblenduj na gładko. Zagotuj. Gotuj bez przykrycia przez 5–15 minut, regularnie mieszając.</p>
+                <p>Jeśli sos jest zbyt gęsty, dolej wody lub niesolonego bulionu. Dopraw pieprzem, majerankiem lub odrobiną żurawiny. Soki bywają słone, więc najpierw spróbuj. Warzywa i owoce zagęszczą sos bez mąki i śmietany.</p>
+              </div>
+            </li>
+            <li>
+              <h3><span class="num" aria-hidden="true">10</span> Podaj szynkę</h3>
+              <div class="step-body">
+                <p>Pokrój w plastry i polej sosem. Podaj z gotowanymi ziemniakami lub kaszą, surówką z marchewki i jabłka, buraczkami albo żurawiną.</p>
+                <p>Nadmiar sosu szybko schłodź, podziel na porcje i zamroź. Dla najlepszej jakości wykorzystaj w ciągu 3 miesięcy.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
