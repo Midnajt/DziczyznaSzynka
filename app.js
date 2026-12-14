@@ -22,13 +22,19 @@ function pluralPL(n, one, few, many) {
   return many;
 }
 
+function wholePieces(n) {
+  const nearest = Math.round(n);
+  if (Math.abs(n - nearest) < 0.001) return Math.max(0, nearest);
+  return Math.max(0, Math.ceil(n));
+}
+
 function formatCount(n) {
-  return `${formatNum(n)}\u00a0szt.`;
+  return `${wholePieces(n)}\u00a0szt.`;
 }
 
 function formatRange(lo, hi) {
-  const a = Math.max(0, Math.round(lo));
-  const b = Math.max(a, Math.round(hi));
+  const a = wholePieces(lo);
+  const b = Math.max(a, wholePieces(hi));
   const body = a === b ? String(a) : `${a}–${b}`;
   return `${body}\u00a0szt.`;
 }
@@ -65,11 +71,11 @@ function recipeFor(kg) {
   const pieceKg = kg / sleeves;
   const pieceText = `${formatNum(pieceKg)}\u00a0kg`;
   const word = pluralPL(sleeves, "kawałek", "kawałki", "kawałków");
-  const garlicRub = Math.round(6 * factor);
-  const garlicBrineLo = Math.round(6 * factor);
-  const garlicBrineHi = Math.round(8 * factor);
-  const garlicVegLo = Math.round(6 * factor);
-  const garlicVegHi = Math.round(8 * factor);
+  const garlicRub = wholePieces(6 * factor);
+  const garlicBrineLo = wholePieces(6 * factor);
+  const garlicBrineHi = wholePieces(8 * factor);
+  const garlicVegLo = wholePieces(6 * factor);
+  const garlicVegHi = wholePieces(8 * factor);
   const perSleeveMl = brothMl / sleeves;
 
   return {
